@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ML_EXP11_MINI_PROJECT_REPORT.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="experiment-no-11-mini-project-report">EXPERIMENT NO. 11: MINI PROJECT REPORT</h1>
+<p><strong>Subject:</strong> Machine Learning Lab (T.Y. B.Tech CSE)<br>
+<strong>Department:</strong> Department of Computer Science &amp; Engineering, DKTE Society's Textile &amp; Engineering Institute, Ichalkaranji</p>
+<hr>
+<h3 id="1-project-topic">1. Project Topic</h3>
+<p><strong>Smart Suggestions for Water Management and Control (AquaSense ML Engine)</strong></p>
+<hr>
+<h3 id="2-prn--student-names">2. PRN &amp; Student Names</h3>
+<ul>
+<li><strong>Krish Mahajan</strong> — PRN: <strong>24UCS056</strong></li>
+<li><strong>Pranav Chougule</strong> — PRN: <strong>24UCS021</strong></li>
+</ul>
+<hr>
+<h3 id="3-project-description">3. Project Description</h3>
+<p>Water resource governance in residential and institutional complexes often suffers from a lack of real-time monitoring, leading to undetected pipe bursts, continuous creeping leaks, and wasteful over-consumption. The <strong>AquaSense ML Engine</strong> transforms conventional water monitoring into a proactive, intelligent digital twin.</p>
+<p>The system collects high-frequency telemetry from multiple usage zones (Kitchen, Bathroom, Garden) along with central overhead storage tank levels, supply inflows, and environmental variables (temperature and rainfall). Rather than depending strictly on static, hardcoded threshold limits, the ML engine deploys a pipeline of machine learning algorithms to:</p>
+<ol>
+<li><strong>Forecast Water Consumption:</strong> Accurately anticipate upcoming hourly and daily demand to avoid storage depletion.</li>
+<li><strong>Detect Faults &amp; Anomalies:</strong> Instantly identify micro-leaks, overnight abnormal flows, and sudden catastrophic pipe bursts before major water damage occurs.</li>
+<li><strong>Recommend Dynamic Aeration &amp; Conservation Tiers:</strong> Intelligently throttle discharge valves and adjust progressive aeration to balance user comfort with active conservation.</li>
+<li><strong>Automate Ticket Triage:</strong> Classify maintenance complaint logs and diagnostic logs using natural language text classification.</li>
+</ol>
+<hr>
+<h3 id="4-dataset-information">4. Dataset Information</h3>
+<p>The project utilizes a comprehensive, high-resolution dataset modeled on residential diurnal consumption standards and field telemetry:</p>
+<ul>
+<li><strong>Dataset Name:</strong> <code>aquasense_telemetry_60d.csv</code> &amp; <code>aquasense_incident_tickets.csv</code></li>
+<li><strong>Total Instances:</strong> 1,440 continuous hourly records (spanning 60 days) + 135 incident maintenance logs.</li>
+<li><strong>Key Attributes / Features:</strong>
+<ul>
+<li><code>Hour</code> &amp; <code>DayOfWeek</code> / <code>IsWeekend</code>: Captures human activity diurnal cycles (morning bathroom peak, evening dinner peak).</li>
+<li><code>Temperature_C</code> &amp; <code>Rainfall_mm</code>: Weather parameters dictating garden irrigation needs.</li>
+<li><code>MainInputFlow_Lmin</code>: Rate of water received from the municipal/well supply pump.</li>
+<li><code>KitchenFlow_Lmin</code>, <code>BathroomFlow_Lmin</code>, <code>GardenFlow_Lmin</code>: Granular zone-wise flow rates ($L/\text{min}$).</li>
+<li><code>TotalOutputFlow_Lmin</code>: Aggregated discharge volume across all zones.</li>
+<li><code>TankLevel_Pct</code>: Storage tank reserve percentage ($0% - 100%$).</li>
+<li><code>WaterSaved_L</code>: Actual volume conserved via progressive aeration throttling.</li>
+<li><code>IsAnomaly</code> &amp; <code>AnomalyType</code>: Categorical fault ground-truth (<code>NORMAL</code>, <code>PIPE_BURST</code>, <code>LEAKAGE</code>, <code>NIGHT_ANOMALY</code>).</li>
+<li><code>ConservationTier</code>: Multi-class governance labels ($0$: Optimal, $1$: Moderate, $2$: Aggressive, $3$: Emergency).</li>
+<li><code>Description</code>: Natural language maintenance issue logs reported by users.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="5-machine-learning-techniques-used">5. Machine Learning Techniques Used</h3>
+<p>The project applies a full suite of supervised and unsupervised techniques aligned with the lab curriculum:</p>
+<ol>
+<li><strong>Simple Linear Regression:</strong>
+<ul>
+<li><em>Objective:</em> Models the quantitative relationship between aggregate flow rate and expected water savings.</li>
+<li><em>Result:</em> $y = 9.96x - 2.46$ with $R^2 = 0.8537$.</li>
+</ul>
+</li>
+<li><strong>Multiple Linear Regression:</strong>
+<ul>
+<li><em>Objective:</em> Multi-factor demand forecasting combining zone loads, weather conditions, and diurnal time factors.</li>
+<li><em>Result:</em> High-precision demand prediction ($R^2 = 1.000$, $MSE \approx 0.00$).</li>
+</ul>
+</li>
+<li><strong>Logistic Regression (Binary Classification):</strong>
+<ul>
+<li><em>Objective:</em> Rapid binary detection of creeping leaks and anomalous consumption spikes.</li>
+<li><em>Result:</em> Achieved <strong>88.06% accuracy</strong> using balanced class weights and standardized features.</li>
+</ul>
+</li>
+<li><strong>Multiclass Logistic Regression:</strong>
+<ul>
+<li><em>Objective:</em> Directs the system into one of 4 discrete conservation tiers ($0$ to $3$).</li>
+<li><em>Result:</em> Achieved <strong>99.72% classification accuracy</strong>.</li>
+</ul>
+</li>
+<li><strong>Artificial Neural Network / Multi-Layer Perceptron (MLPRegressor):</strong>
+<ul>
+<li><em>Objective:</em> Non-linear, continuous mapping for dynamic aeration regulation ($0%$ to $100%$).</li>
+<li><em>Architecture:</em> Input(4) $\rightarrow$ Dense(32, ReLU) $\rightarrow$ Dense(16, ReLU) $\rightarrow$ Output(1), achieving $R^2 = 0.9670$.</li>
+</ul>
+</li>
+<li><strong>Support Vector Classifier (SVC with TF-IDF):</strong>
+<ul>
+<li><em>Objective:</em> NLP text classification of maintenance complaint tickets into operational categories (<code>LEAK</code>, <code>ANOMALY</code>, <code>EQUIPMENT_FAULT</code>, <code>OPTIMIZATION</code>).</li>
+<li><em>Result:</em> Achieved <strong>100% accuracy</strong> on test tickets using a linear hyperplane.</li>
+</ul>
+</li>
+<li><strong>Decision Tree Classifier:</strong>
+<ul>
+<li><em>Objective:</em> Explainable white-box rules and Gini-based feature importance analysis.</li>
+<li><em>Result:</em> Identified bathroom rush flow and tank percentage as the primary determinants of conservation severity.</li>
+</ul>
+</li>
+<li><strong>Random Forest Classifier (Ensemble Bagging):</strong>
+<ul>
+<li><em>Objective:</em> Robust multi-class anomaly diagnosis to distinguish pipe fractures from night flapper leaks.</li>
+<li><em>Result:</em> Achieved <strong>98.61% accuracy</strong> across 100 decision trees.</li>
+</ul>
+</li>
+<li><strong>Hierarchical Agglomerative Clustering (Dendrogram):</strong>
+<ul>
+<li><em>Objective:</em> Unsupervised document and telemetry pattern clustering using Ward’s minimum variance linkage method.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="6-applications">6. Applications</h3>
+<ul>
+<li><strong>Smart Domestic &amp; Commercial Buildings:</strong> Autonomous area-wise flow balancing and water bill reduction without manual valve intervention.</li>
+<li><strong>Educational Campuses &amp; Hostels:</strong> Real-time leak mitigation during night hours and high-demand morning rush management.</li>
+<li><strong>Municipal Digital Twins:</strong> Early pipe burst localization in city distribution grids, preventing massive road flooding and infrastructure damage.</li>
+<li><strong>Automated Preventive Maintenance:</strong> Auto-generating diagnostic tickets and dispatching plumber work orders via instant alerting bots (e.g., Telegram).</li>
+</ul>
+
+</body>
+</html>

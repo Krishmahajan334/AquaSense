@@ -23,6 +23,7 @@
             </div>
             <ul class="nav-links">
                 <li><a href="index.html"><ion-icon name="grid-outline"></ion-icon> Dashboard</a></li>
+                <li><a href="ml_studio.html"><ion-icon name="hardware-chip-outline"></ion-icon> ML Studio</a></li>
                 <li class="active"><a href="analytics.html"><ion-icon name="stats-chart-outline"></ion-icon> Analytics</a></li>
                 <li><a href="areas.html"><ion-icon name="business-outline"></ion-icon> Areas</a></li>
                 <li><a href="settings.html"><ion-icon name="settings-outline"></ion-icon> Settings</a></li>
@@ -79,6 +80,107 @@
                                 <input type="checkbox" id="compare-mode" onchange="loadReport()">
                                 <span class="slider round"></span>
                             </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Machine Learning Intelligence Hub (Integrated with ML Studio) -->
+                <div class="ml-analytics-hub">
+                    <div class="ml-hub-header">
+                        <div class="ml-hub-title">
+                            <div class="ml-hub-icon">
+                                <ion-icon name="hardware-chip-outline"></ion-icon>
+                            </div>
+                            <div>
+                                <h3>ML Intelligence & Predictive Analytics <span class="ml-badge-pill pulse">Live Model Suite</span></h3>
+                                <p>Real-time inferences from 10 trained university ML experiment models (EXP 01 - 10)</p>
+                            </div>
+                        </div>
+                        <div class="ml-hub-actions">
+                            <button class="action-btn" onclick="refreshMLInsights()" title="Re-query models"><ion-icon name="refresh-outline"></ion-icon> Re-evaluate</button>
+                            <a href="ml_studio.html" class="btn-ml-studio"><ion-icon name="flask-outline"></ion-icon> Open Full ML Studio &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="ml-analytics-grid">
+                        <!-- EXP 03: Demand Forecast -->
+                        <div class="ml-kpi-card">
+                            <div class="ml-kpi-top">
+                                <span class="ml-kpi-tag">Demand Forecast</span>
+                                <span class="ml-kpi-badge cyan">EXP 03 Polynomial</span>
+                            </div>
+                            <div class="ml-kpi-val"><span id="ml-demand-forecast">--</span> <span style="font-size:0.8rem; font-weight:normal; color:#94a3b8;">L/hr</span></div>
+                            <div class="ml-kpi-sub">
+                                <ion-icon name="trending-up-outline" style="color:#38bdf8;"></ion-icon>
+                                <span>Peak load dynamic regression</span>
+                            </div>
+                        </div>
+
+                        <!-- EXP 02: Predicted Water Saved -->
+                        <div class="ml-kpi-card">
+                            <div class="ml-kpi-top">
+                                <span class="ml-kpi-tag">Predicted Savings</span>
+                                <span class="ml-kpi-badge emerald">EXP 02 Linear Reg</span>
+                            </div>
+                            <div class="ml-kpi-val"><span id="ml-water-saved-pred">--</span> <span style="font-size:0.8rem; font-weight:normal; color:#94a3b8;">L/hr</span></div>
+                            <div class="ml-kpi-sub">
+                                <ion-icon name="leaf-outline" style="color:#34d399;"></ion-icon>
+                                <span>Estimated aeration recovery</span>
+                            </div>
+                        </div>
+
+                        <!-- EXP 04/05: Anomaly & Risk -->
+                        <div class="ml-kpi-card">
+                            <div class="ml-kpi-top">
+                                <span class="ml-kpi-tag">Anomaly Diagnosis</span>
+                                <span class="ml-kpi-badge purple" id="ml-anomaly-badge">EXP 04 / 05</span>
+                            </div>
+                            <div class="ml-kpi-val" style="font-size:1.15rem;" id="ml-anomaly-diagnosis">Evaluating...</div>
+                            <div class="ml-kpi-sub">
+                                <ion-icon name="shield-checkmark-outline" id="ml-anomaly-icon" style="color:#c084fc;"></ion-icon>
+                                <span id="ml-anomaly-sub">Bayesian & Logistic fusion</span>
+                            </div>
+                        </div>
+
+                        <!-- EXP 06 / 08: Aeration Recommendation -->
+                        <div class="ml-kpi-card">
+                            <div class="ml-kpi-top">
+                                <span class="ml-kpi-tag">Recommended Aeration</span>
+                                <span class="ml-kpi-badge amber">EXP 06 MLP / RF</span>
+                            </div>
+                            <div class="ml-kpi-val"><span id="ml-rec-aeration">--</span> <span style="font-size:0.8rem; font-weight:normal; color:#94a3b8;">% Throttle</span></div>
+                            <div class="ml-kpi-sub">
+                                <ion-icon name="speedometer-outline" style="color:#fbbf24;"></ion-icon>
+                                <span id="ml-tier-label">Optimal conservation policy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Predictive Context & Model Telemetry Bar -->
+                    <div class="ml-forecast-row">
+                        <div class="ml-forecast-details">
+                            <h4><ion-icon name="bulb-outline" style="color:#fbbf24; font-size:1.2rem;"></ion-icon> Real-time Machine Learning Synthesis</h4>
+                            <p id="ml-summary-narrative">Connecting to AquaSense ML inference pipeline to synthesize real-time hydraulic sensor telemetry with trained regression and classification models...</p>
+                        </div>
+                        <div class="ml-forecast-bars">
+                            <div class="ml-bar-item">
+                                <div class="ml-bar-label">
+                                    <span>Model Confidence Index</span>
+                                    <span id="ml-conf-pct">94.8%</span>
+                                </div>
+                                <div class="ml-bar-track">
+                                    <div class="ml-bar-fill gradient-blue" id="ml-conf-bar" style="width: 95%;"></div>
+                                </div>
+                            </div>
+                            <div class="ml-bar-item">
+                                <div class="ml-bar-label">
+                                    <span>Network Aeration Efficiency</span>
+                                    <span id="ml-aer-eff">87.2%</span>
+                                </div>
+                                <div class="ml-bar-track">
+                                    <div class="ml-bar-fill gradient-emerald" id="ml-eff-bar" style="width: 87%;"></div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -145,6 +247,11 @@
                             <p style="text-align: center; font-size: 0.85rem; color: #777; margin-bottom: 0;"><em>Fig 2: Tank availability across the 24-hour period.</em></p>
                         </div>
                         <p style="line-height: 1.6;" id="report-tank-text">Analyzing tank stability...</p>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <h3 style="color: #333;">5. Machine Learning & Predictive Insights</h3>
+                        <p style="line-height: 1.6;" id="report-ml-text">Evaluating model intelligence suite...</p>
                     </div>
                     
                     <div style="text-align: center; margin-top: 2rem;">

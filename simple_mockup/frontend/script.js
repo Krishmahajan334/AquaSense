@@ -231,9 +231,17 @@ function updateDashboard(data) {
         }
     }
     
-    // Smart Suggestions
+    // Smart Suggestions & ML Studio Integration
     if (data.suggestions && data.suggestions.length > 0) {
-        document.getElementById('suggestion-msg').textContent = data.suggestions[data.suggestions.length - 1];
+        const latestSug = data.suggestions[data.suggestions.length - 1];
+        const sugMsgEl = document.getElementById('suggestion-msg');
+        if (sugMsgEl) {
+            if (data.ml_insights && data.ml_insights.ml_status === 'ACTIVE') {
+                sugMsgEl.innerHTML = `<span style="display:inline-block; font-size:0.72rem; padding:1px 6px; border-radius:4px; background:rgba(59,130,246,0.25); color:#93c5fd; font-weight:600; margin-right:6px;">ML ENGINE</span>${latestSug} <a href="ml_studio.html" style="color:#60a5fa; text-decoration:underline; font-weight:500; margin-left:6px;">Open ML Studio &rarr;</a>`;
+            } else {
+                sugMsgEl.textContent = latestSug;
+            }
+        }
     }
     
     // Auto Mode UI alignment with Server State

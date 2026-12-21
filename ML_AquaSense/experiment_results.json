@@ -1,0 +1,291 @@
+{
+    "EXP01": {
+        "Total_Records": 1440,
+        "Features": [
+            "Timestamp",
+            "Hour",
+            "DayOfWeek",
+            "IsWeekend",
+            "Temperature_C",
+            "Rainfall_mm",
+            "MainInputFlow_Lmin",
+            "TotalOutputFlow_Lmin",
+            "KitchenFlow_Lmin",
+            "BathroomFlow_Lmin",
+            "GardenFlow_Lmin",
+            "TankLevel_Pct",
+            "DailyConsumption_L",
+            "AerationLevel_Pct",
+            "WaterSaved_L",
+            "IsAnomaly",
+            "AnomalyType",
+            "ConservationTier",
+            "ActionLabel"
+        ],
+        "Missing_Values": 0,
+        "Mean_OutputFlow": 4.179881944444444,
+        "Median_OutputFlow": 2.745,
+        "Max_OutputFlow": 40.72,
+        "Mean_TankLevel": 46.21670833333333,
+        "Total_WaterSaved_L": 56657.51000000001
+    },
+    "EXP02": {
+        "Slope (m)": 9.959859624074095,
+        "Intercept (c)": -2.4626069375508663,
+        "MSE": 493.5518533939491,
+        "R2_Score": 0.85367926249259
+    },
+    "EXP03": {
+        "Features": [
+            "Hour",
+            "IsWeekend",
+            "Temperature_C",
+            "Rainfall_mm",
+            "KitchenFlow_Lmin",
+            "BathroomFlow_Lmin",
+            "GardenFlow_Lmin"
+        ],
+        "Coefficients": [
+            0.001202224781506768,
+            0.010406672986453813,
+            -0.000767515633164176,
+            0.0003166800806310088,
+            59.99549528509569,
+            60.002183315098236,
+            60.00083278443066
+        ],
+        "Intercept": 0.00545035298372909,
+        "MSE": 0.06896551206536988,
+        "R2_Score": 0.9999991739197579
+    },
+    "EXP04": {
+        "Accuracy": 0.8805555555555555,
+        "Confusion_Matrix": [
+            [
+                304,
+                42
+            ],
+            [
+                1,
+                13
+            ]
+        ],
+        "Report": {
+            "0": {
+                "precision": 0.9967213114754099,
+                "recall": 0.8786127167630058,
+                "f1-score": 0.9339477726574501,
+                "support": 346.0
+            },
+            "1": {
+                "precision": 0.23636363636363636,
+                "recall": 0.9285714285714286,
+                "f1-score": 0.37681159420289856,
+                "support": 14.0
+            },
+            "accuracy": 0.8805555555555555,
+            "macro avg": {
+                "precision": 0.6165424739195231,
+                "recall": 0.9035920726672172,
+                "f1-score": 0.6553796834301744,
+                "support": 360.0
+            },
+            "weighted avg": {
+                "precision": 0.9671518463321743,
+                "recall": 0.8805555555555555,
+                "f1-score": 0.9122813657175508,
+                "support": 360.0
+            }
+        }
+    },
+    "EXP05": {
+        "Accuracy": 0.9972222222222222,
+        "Classes": [
+            0,
+            1,
+            2,
+            3
+        ],
+        "Class_Names": [
+            "Optimal",
+            "Moderate Aeration",
+            "Aggressive Conservation",
+            "Emergency Shutdown"
+        ],
+        "Report": {
+            "0": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2.0
+            },
+            "1": {
+                "precision": 0.9971590909090909,
+                "recall": 1.0,
+                "f1-score": 0.9985775248933144,
+                "support": 351.0
+            },
+            "2": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 1.0
+            },
+            "3": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 6.0
+            },
+            "accuracy": 0.9972222222222222,
+            "macro avg": {
+                "precision": 0.7492897727272727,
+                "recall": 0.75,
+                "f1-score": 0.7496443812233287,
+                "support": 360.0
+            },
+            "weighted avg": {
+                "precision": 0.994452335858586,
+                "recall": 0.9972222222222222,
+                "f1-score": 0.9958353089932037,
+                "support": 360.0
+            }
+        }
+    },
+    "EXP06": {
+        "Architecture": "MLP(4 -> 32 -> 16 -> 1)",
+        "R2_Score": 0.9670191652720035,
+        "MSE": 3.7036239982033416,
+        "Iterations": 1000
+    },
+    "EXP07": {
+        "Accuracy": 1.0,
+        "Vocabulary_Size": 374,
+        "Report": {
+            "ANOMALY": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 6.0
+            },
+            "EQUIPMENT_FAULT": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 11.0
+            },
+            "LEAK": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 8.0
+            },
+            "OPTIMIZATION": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 9.0
+            },
+            "accuracy": 1.0,
+            "macro avg": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 34.0
+            },
+            "weighted avg": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 34.0
+            }
+        }
+    },
+    "EXP08": {
+        "Accuracy": 1.0,
+        "Feature_Importances": {
+            "Hour": 0.0,
+            "Temperature_C": 0.0,
+            "Rainfall_mm": 0.0,
+            "TotalOutputFlow_Lmin": 0.0,
+            "TankLevel_Pct": 0.33722794959908214,
+            "KitchenFlow_Lmin": 0.0,
+            "BathroomFlow_Lmin": 0.6627720504009179,
+            "GardenFlow_Lmin": 0.0
+        },
+        "Top_Feature": "BathroomFlow_Lmin",
+        "Rules_Snippet": "|--- BathroomFlow_Lmin <= 11.12\n|   |--- TankLevel_Pct <= 80.45\n|   |   |--- TankLevel_Pct <= 34.92\n|   |   |   |--- class: 2\n|   |   |--- TankLevel_Pct >  34.92\n|   |   |   |--- class: 1\n|   |--- TankLevel_Pct >  80.45\n|   |   |--- class: 0\n|--- BathroomFlow_Lmin >  11.12\n|   |--- class: 3\n"
+    },
+    "EXP09": {
+        "Accuracy": 0.9861111111111112,
+        "Classes": [
+            "LEAKAGE",
+            "NIGHT_ANOMALY",
+            "NORMAL",
+            "PIPE_BURST"
+        ],
+        "Report": {
+            "LEAKAGE": {
+                "precision": 0.8,
+                "recall": 0.5714285714285714,
+                "f1-score": 0.6666666666666666,
+                "support": 7.0
+            },
+            "NIGHT_ANOMALY": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 1.0
+            },
+            "NORMAL": {
+                "precision": 0.9885386819484241,
+                "recall": 0.9971098265895953,
+                "f1-score": 0.9928057553956835,
+                "support": 346.0
+            },
+            "PIPE_BURST": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 6.0
+            },
+            "accuracy": 0.9861111111111112,
+            "macro avg": {
+                "precision": 0.697134670487106,
+                "recall": 0.6421345995045417,
+                "f1-score": 0.6648681055155875,
+                "support": 360.0
+            },
+            "weighted avg": {
+                "precision": 0.9823177332059855,
+                "recall": 0.9861111111111112,
+                "f1-score": 0.9838262723154811,
+                "support": 360.0
+            }
+        }
+    },
+    "EXP10": {
+        "Num_Clusters": 4,
+        "Documents_Analyzed": 20,
+        "Clusters": {
+            "Cluster_0": [
+                "Servo motor on aeration regulator buzzing and overheating.",
+                "Recommendation needed for adjusting kitchen flow during dinner preparation.",
+                "Pressure regulator gauge diaphragm torn, valve unable to throttle."
+            ],
+            "Cluster_1": [
+                "Puddle forming around main water inlet valve, suspect joint leak. [Observed at 23:00 in LEAKAGE]",
+                "Puddle forming around main water inlet valve, suspect joint leak. [Observed at 01:00 in NIGHT_ANOMALY]"
+            ],
+            "Cluster_2": [
+                "Sudden massive pressure drop accompanied by maximum flow rate spike. [Observed at 08:00 in PIPE_BURST]",
+                "Rapid pulsing flow detected in bathroom mainline. [Observed at 15:00 in PIPE_BURST]",
+                "Rapid pulsing flow detected in bathroom mainline. [Observed at 00:00 in PIPE_BURST]"
+            ],
+            "Cluster_3": [
+                "Garden drip irrigation line ruptured, water pooling rapidly on lawn. [Observed at 04:00 in LEAKAGE]",
+                "Garden drip irrigation line ruptured, water pooling rapidly on lawn. [Observed at 15:00 in LEAKAGE]"
+            ]
+        }
+    }
+}

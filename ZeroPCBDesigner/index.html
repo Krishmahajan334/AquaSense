@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔌</text></svg>" />
+  <title>Zero PCB Interactive Circuit Designer</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="spinner"></div>
+    <p style="font-family: var(--font-display); font-weight: 600; color: var(--accent-cyan);">Scaffolding PCB Workspace...</p>
+  </div>
+
+  <div class="app-container">
+    <!-- Header / Top Toolbar -->
+    <header class="header">
+      <div class="header-title">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-cyan);">
+          <rect x="2" y="2" width="20" height="20" rx="4" />
+          <circle cx="8" cy="8" r="1.5" fill="currentColor" />
+          <circle cx="16" cy="8" r="1.5" fill="currentColor" />
+          <circle cx="8" cy="16" r="1.5" fill="currentColor" />
+          <circle cx="16" cy="16" r="1.5" fill="currentColor" />
+          <path d="M8 8h8v8H8z" opacity="0.3" fill="var(--accent-cyan)" />
+        </svg>
+        <h1>ZeroPCB Designer</h1>
+        <span class="badge">v1.0.0</span>
+      </div>
+
+      <!-- Grid & View Controls -->
+      <div class="header-center">
+        <div class="grid-inputs">
+          <label>Grid Size:</label>
+          <input type="number" id="grid-cols" class="text-input" min="5" max="100" value="50" title="Columns">
+          <span style="color: var(--text-muted); font-size: 12px;">×</span>
+          <input type="number" id="grid-rows" class="text-input" min="5" max="100" value="32" title="Rows">
+        </div>
+
+        <div style="height: 20px; width: 1px; background: var(--border-color);"></div>
+
+        <div class="view-toggle">
+          <button id="btn-view-front" class="btn btn-active">🔌 Component Side</button>
+          <button id="btn-view-back" class="btn">🔥 Solder Side</button>
+        </div>
+      </div>
+
+      <!-- File & Export Actions -->
+      <div class="header-actions">
+        <input type="file" id="file-load-project" accept=".json" style="display: none;">
+        
+        <button id="btn-load" class="btn" title="Load Project JSON">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          Load
+        </button>
+
+        <button id="btn-save" class="btn" title="Save Project JSON">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Save
+        </button>
+
+        <div style="height: 20px; width: 1px; background: var(--border-color);"></div>
+
+        <button id="btn-export-png" class="btn btn-primary" title="Export to PNG Image">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <polyline points="21 15 16 10 5 21" />
+          </svg>
+          Export PNG
+        </button>
+
+        <button id="btn-clear" class="btn" style="border-color: rgba(239, 68, 68, 0.3); color: #ef4444;" title="Clear Board">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+            <line x1="10" y1="11" x2="10" y2="17" />
+            <line x1="14" y1="11" x2="14" y2="17" />
+          </svg>
+          Clear
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Left Sidebar -->
+      <aside class="sidebar">
+        <!-- 1. Tools Section -->
+        <div class="sidebar-section">
+          <h2 class="section-title">Tools</h2>
+          <div class="tool-group">
+            <button id="tool-select" class="tool-btn active" title="Select & inspect elements">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 3 7.07 16.97 2.51-7.39 7.39-2.51L3 3z" />
+                <path d="m13 13 6 6" />
+              </svg>
+              Select
+            </button>
+            <button id="tool-wire" class="tool-btn" title="Route wires / traces">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20" />
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+              Route
+            </button>
+            <button id="tool-delete" class="tool-btn" title="Delete clicked elements">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m7 21 0-14" />
+                <path d="m19 21 0-14" />
+                <path d="M5 7h14" />
+                <path d="M10 11v6" />
+                <path d="M14 11v6" />
+                <path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" />
+              </svg>
+              Eraser
+            </button>
+            <button id="tool-rotate" class="tool-btn" disabled style="opacity: 0.4;" title="Rotate placing/selected component (R)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
+              </svg>
+              Rotate
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Wire Routing Settings (Hidden by default) -->
+        <div id="section-wire-settings" class="sidebar-section" style="display: none;">
+          <h2 class="section-title">Wire Settings</h2>
+          <div class="layer-select" id="wire-color-list">
+            <!-- Populated via Javascript -->
+          </div>
+        </div>
+
+        <!-- 3. Component Library -->
+        <div class="sidebar-section">
+          <h2 class="section-title">Components</h2>
+          <div class="component-grid" id="component-library-grid">
+            <div class="component-card" data-type="resistor">
+              <span style="font-size: 20px;">⚡</span>
+              <span class="component-name">Resistor</span>
+            </div>
+            <div class="component-card" data-type="capacitor_electrolytic">
+              <span style="font-size: 20px;">🔋</span>
+              <span class="component-name">Elec Cap</span>
+            </div>
+            <div class="component-card" data-type="capacitor_ceramic">
+              <span style="font-size: 20px;">🥏</span>
+              <span class="component-name">Ceramic Cap</span>
+            </div>
+            <div class="component-card" data-type="led">
+              <span style="font-size: 20px;">💡</span>
+              <span class="component-name">LED</span>
+            </div>
+            <div class="component-card" data-type="diode">
+              <span style="font-size: 20px;">🔺</span>
+              <span class="component-name">Diode</span>
+            </div>
+            <div class="component-card" data-type="ic">
+              <span style="font-size: 20px;">🧠</span>
+              <span class="component-name">DIP IC</span>
+            </div>
+            <div class="component-card" data-type="transistor">
+              <span style="font-size: 20px;">🔌</span>
+              <span class="component-name">Transistor</span>
+            </div>
+            <div class="component-card" data-type="header">
+              <span style="font-size: 20px;">📍</span>
+              <span class="component-name">Headers</span>
+            </div>
+            <div class="component-card" data-type="custom">
+              <span style="font-size: 20px;">📦</span>
+              <span class="component-name">Custom Mod</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Placing Properties (Hidden by default) -->
+        <div id="section-place-properties" class="sidebar-section" style="display: none; border-left: 3px solid var(--accent-pink); background: rgba(255, 0, 127, 0.01);">
+          <h2 class="section-title" style="color: var(--accent-pink);">Placing Properties</h2>
+          
+          <div class="form-control">
+            <label>Ref Designator (e.g. R1, U3)</label>
+            <input type="text" id="prop-place-label" class="text-input" placeholder="R">
+          </div>
+
+          <div class="form-control" id="ctrl-place-value">
+            <label>Component Value</label>
+            <input type="text" id="prop-place-value" class="text-input" placeholder="10k, NE555">
+          </div>
+
+          <div class="form-control" id="ctrl-place-spacing">
+            <label id="lbl-place-spacing">Pad Spacing: 4 holes</label>
+            <input type="range" id="prop-place-spacing" min="1" max="15" value="4" style="width: 100%; accent-color: var(--accent-pink);">
+          </div>
+
+          <div class="form-control" id="ctrl-place-color" style="display: none;">
+            <label>LED Color</label>
+            <select id="prop-place-color" class="select-input">
+              <option value="#ff0055">Red</option>
+              <option value="#39ff14">Green</option>
+              <option value="#38bdf8">Blue</option>
+              <option value="#facc15">Yellow</option>
+              <option value="#ffffff">White</option>
+            </select>
+          </div>
+
+          <div class="form-control" id="ctrl-place-pins" style="display: none;">
+            <label>IC Pins</label>
+            <select id="prop-place-pins" class="select-input">
+              <option value="4">4 Pins (DIP-4)</option>
+              <option value="8" selected>8 Pins (DIP-8)</option>
+              <option value="14">14 Pins (DIP-14)</option>
+              <option value="16">16 Pins (DIP-16)</option>
+              <option value="20">20 Pins (DIP-20)</option>
+              <option value="28">28 Pins (DIP-28)</option>
+              <option value="40">40 Pins (DIP-40)</option>
+            </select>
+          </div>
+
+          <div class="form-control" id="ctrl-place-header" style="display: none;">
+            <label id="lbl-place-header-pins">Pins: 4</label>
+            <input type="range" id="prop-place-header-pins" min="1" max="40" value="4" style="width: 100%; accent-color: var(--accent-pink);">
+            
+            <label style="margin-top: 8px;">Rows</label>
+            <select id="prop-place-header-rows" class="select-input">
+              <option value="1">1 Row (Single Header)</option>
+              <option value="2">2 Rows (Double Header)</option>
+            </select>
+          </div>
+
+          <div class="form-control" id="ctrl-place-custom" style="display: none;">
+            <label id="lbl-place-custom-x">Width (Cols): 3</label>
+            <input type="range" id="prop-place-custom-x" min="1" max="10" value="3" style="width: 100%; accent-color: var(--accent-pink);">
+            
+            <label style="margin-top: 8px;" id="lbl-place-custom-y">Height (Rows): 3</label>
+            <input type="range" id="prop-place-custom-y" min="1" max="10" value="3" style="width: 100%; accent-color: var(--accent-pink);">
+          </div>
+
+          <div style="font-size: 11px; color: var(--text-muted); margin-top: 8px;">
+            Tip: Press <strong>R</strong> to rotate. Shift+Click to place multiple.
+          </div>
+        </div>
+
+        <!-- 5. Active Element Inspector (Hidden by default) -->
+        <div id="section-inspector" class="sidebar-section" style="display: none; border-left: 3px solid var(--accent-cyan); background: rgba(0, 240, 255, 0.01);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <h2 class="section-title" style="color: var(--accent-cyan); margin: 0;">Inspector</h2>
+            <button id="btn-inspector-delete" style="border: none; background: none; color: #ef4444; cursor: pointer; font-size: 12px; display: flex; align-items: center; gap: 4px;">
+              🗑️ Delete
+            </button>
+          </div>
+
+          <div id="inspector-content">
+            <!-- Populated via Javascript -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center & Bottom Layout -->
+      <div class="layout-main-canvas">
+        
+        <!-- Interactive Canvas Viewport -->
+        <div class="canvas-container" id="canvas-container">
+          <div id="solder-side-banner" class="solder-side-banner" style="display: none;">
+            <span class="spinner" style="width: 12px; height: 12px; border-width: 1.5px; animation-duration: 3s;"></span>
+            Solder Side View (Mirrored horizontally)
+          </div>
+
+          <!-- Main SVG -->
+          <svg id="pcb-svg" width="100%" height="100%">
+            <defs>
+              <!-- Glowing Filter for Traces -->
+              <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="4.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <!-- Content Group for Pan/Zoom -->
+            <g id="svg-viewport-group">
+              <!-- Board Backing -->
+              <rect id="pcb-background" rx="12" fill="#14532d" stroke="#1e293b" stroke-width="3.5" opacity="0.85"></rect>
+              <rect id="pcb-inner-border" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1.5" rx="6"></rect>
+              
+              <!-- Child groups -->
+              <g id="group-labels"></g>
+              <g id="group-pads"></g>
+              <g id="group-wires"></g>
+              <g id="group-wire-preview"></g>
+              <g id="group-components"></g>
+              <g id="group-component-preview"></g>
+              <g id="group-selection"></g>
+            </g>
+          </svg>
+
+          <!-- Floating Zoom Controls -->
+          <div class="zoom-controls">
+            <button class="zoom-btn" id="btn-zoom-in" title="Zoom In">+</button>
+            <button class="zoom-btn" id="btn-zoom-out" title="Zoom Out">-</button>
+            <button class="zoom-btn" id="btn-zoom-fit" title="Fit Screen" style="font-size: 12px; font-weight: bold;">FIT</button>
+          </div>
+        </div>
+
+        <!-- Bill of Materials (BOM) drawer -->
+        <div class="bom-panel" id="bom-panel">
+          <div class="bom-header">
+            <h2 class="section-title" style="margin: 0;">
+              Bill of Materials (BOM) <span id="bom-count-badge" style="text-transform: none; color: var(--accent-cyan); margin-left: 8px; font-size: 12px;">(0 components)</span>
+            </h2>
+          </div>
+          <div id="bom-table-container">
+            <p style="font-size: 12px; color: var(--text-muted); text-align: center; padding: 16px;">
+              No components placed yet. Add components from the library to build your BOM.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Bottom Status Bar -->
+    <footer class="status-bar">
+      <div class="status-left">
+        <span>Coordinate: <strong id="status-coord" class="status-coordinate">NONE</strong></span>
+        <span style="color: var(--border-color)">|</span>
+        <span>Net status: <strong id="status-net" style="color: var(--text-muted)">DISCONNECTED</strong></span>
+      </div>
+      <div id="status-help">Select Tool: Click components or wire lines to select, edit values, or drag them. R to rotate.</div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaSense — AI & ML Intelligence Studio</title>
+    <link href="lib/outfit.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script src="lib/chart.min.js"></script>
+    <style>
+        /* Custom Modern Glassmorphic Enhancements for ML Studio */
+        .ml-hero-banner {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.95) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        .ml-hero-banner::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .ml-badge-pill {
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .ml-grid-layout {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .ml-card {
+            background: var(--sidebar-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .ml-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 0.8rem;
+        }
+        .ml-card-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: #f1f5f9;
+        }
+        .preset-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .preset-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .preset-btn:hover, .preset-btn.active {
+            background: rgba(56, 189, 248, 0.15);
+            border-color: #38bdf8;
+            color: #38bdf8;
+            transform: translateY(-1px);
+        }
+        .slider-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+        .slider-header span:first-child {
+            color: var(--text-muted);
+        }
+        .slider-header span.val {
+            color: #38bdf8;
+            font-weight: 600;
+            font-family: monospace;
+        }
+        .ml-range {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 5px;
+            background: rgba(255,255,255,0.1);
+            outline: none;
+            transition: background 0.2s;
+        }
+        .ml-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #38bdf8;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+            transition: transform 0.1s;
+        }
+        .ml-range::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+        .inference-display-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        .inference-box {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            position: relative;
+        }
+        .inference-box .tag {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .inference-box .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #f8fafc;
+            font-family: 'Outfit', sans-serif;
+        }
+        .inference-box .subtext {
+            font-size: 12px;
+            color: #64748b;
+        }
+        .status-pill-lg {
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .status-pill-lg.normal {
+            background: rgba(16, 185, 129, 0.12);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+        .status-pill-lg.warning {
+            background: rgba(245, 158, 11, 0.12);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.25);
+        }
+        .status-pill-lg.danger {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            animation: pulse 1.5s infinite;
+        }
+        .suggestion-item {
+            background: rgba(30, 41, 59, 0.5);
+            border-left: 4px solid #38bdf8;
+            padding: 0.8rem 1rem;
+            border-radius: 0 10px 10px 0;
+            font-size: 13.5px;
+            color: #e2e8f0;
+            line-height: 1.4;
+        }
+        .ticket-input-box {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            color: white;
+            font-family: inherit;
+            width: 100%;
+            resize: vertical;
+            min-height: 60px;
+            outline: none;
+        }
+        .ticket-input-box:focus {
+            border-color: #38bdf8;
+        }
+        .exp-badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .exp-tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            color: #94a3b8;
+        }
+        .btn-predict {
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        .btn-predict:hover {
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <ion-icon name="water-outline"></ion-icon>
+                </div>
+                <h2>AquaSense</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html"><ion-icon name="grid-outline"></ion-icon> Dashboard</a></li>
+                <li class="active"><a href="ml_studio.html"><ion-icon name="hardware-chip-outline"></ion-icon> ML Studio</a></li>
+                <li><a href="analytics.html"><ion-icon name="stats-chart-outline"></ion-icon> Analytics</a></li>
+                <li><a href="areas.html"><ion-icon name="business-outline"></ion-icon> Areas</a></li>
+                <li><a href="settings.html"><ion-icon name="settings-outline"></ion-icon> Settings</a></li>
+                <li><a href="admin.html"><ion-icon name="shield-checkmark-outline"></ion-icon> Admin Panel</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="menu-toggle" id="menu-toggle">
+                    <ion-icon name="menu-outline"></ion-icon>
+                </div>
+                <div class="search-box">
+                    <ion-icon name="search-outline"></ion-icon>
+                    <input type="text" placeholder="Search ML models & parameters...">
+                </div>
+                <div class="status-indicator">
+                    <span class="dot pulse"></span> <span>ML Models Active</span>
+                </div>
+                <div class="user-profile">
+                    <div class="notification-bell">
+                        <ion-icon name="notifications-outline"></ion-icon>
+                        <span class="badge"></span>
+                    </div>
+                    <img src="https://ui-avatars.com/api/?name=Krish+Mahajan&background=0D8ABC&color=fff" alt="User" class="avatar">
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <!-- Hero Banner -->
+                <div class="ml-hero-banner">
+                    <div>
+                        <div class="ml-badge-pill">
+                            <ion-icon name="sparkles-outline"></ion-icon>
+                            Machine Learning Lab &bull; EXP 01 to EXP 10
+                        </div>
+                        <h1 style="font-size: 1.6rem; color: #fff; margin-bottom: 4px;">Smart Suggestions & ML Inference Studio</h1>
+                        <p style="color: #94a3b8; font-size: 13.5px;">Live test multi-zone water governance models with real-time neural aeration, random forest diagnosis, and regression forecasting.</p>
+                    </div>
+                    <div style="text-align: right; z-index: 1;">
+                        <span style="font-size: 12px; color: #64748b; display: block;">Trained Models</span>
+                        <span style="font-size: 1.6rem; font-weight: 700; color: #38bdf8;">10 Experiments</span>
+                    </div>
+                </div>
+
+                <!-- Main Grid: Controls on Left, Inferences on Right -->
+                <div class="ml-grid-layout">
+                    
+                    <!-- LEFT COLUMN: Interactive Telemetry Controls -->
+                    <div class="ml-card">
+                        <div class="ml-card-header">
+                            <h3><ion-icon name="options-outline" style="color: #38bdf8;"></ion-icon> Live Telemetry Controls</h3>
+                            <span style="font-size: 12px; color: #64748b;">Adjust inputs</span>
+                        </div>
+
+                        <!-- Presets -->
+                        <div>
+                            <span style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 6px;">Quick Operational Presets:</span>
+                            <div class="preset-pills">
+                                <button class="preset-btn active" onclick="applyPreset('normal')">Morning Rush</button>
+                                <button class="preset-btn" onclick="applyPreset('leak')">Midnight Leak</button>
+                                <button class="preset-btn" onclick="applyPreset('burst')">Pipe Burst Spike</button>
+                                <button class="preset-btn" onclick="applyPreset('low_tank')">Low Tank (15%)</button>
+                            </div>
+                        </div>
+
+                        <!-- Sliders -->
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <span>Kitchen Flow Rate</span>
+                                <span class="val" id="val-kitchen">3.5 L/m</span>
+                            </div>
+                            <input type="range" class="ml-range" id="range-kitchen" min="0" max="15" step="0.1" value="3.5" oninput="updateValues()">
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <span>Bathroom Flow Rate</span>
+                                <span class="val" id="val-bathroom">7.0 L/m</span>
+                            </div>
+                            <input type="range" class="ml-range" id="range-bathroom" min="0" max="35" step="0.1" value="7.0" oninput="updateValues()">
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <span>Garden Flow Rate</span>
+                                <span class="val" id="val-garden">2.0 L/m</span>
+                            </div>
+                            <input type="range" class="ml-range" id="range-garden" min="0" max="15" step="0.1" value="2.0" oninput="updateValues()">
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <span>Overhead Tank Storage</span>
+                                <span class="val" id="val-tank">80.0 %</span>
+                            </div>
+                            <input type="range" class="ml-range" id="range-tank" min="0" max="100" step="0.5" value="80.0" oninput="updateValues()">
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <span>Hour of Day</span>
+                                    <span class="val" id="val-hour">08:00</span>
+                                </div>
+                                <input type="range" class="ml-range" id="range-hour" min="0" max="23" step="1" value="8" oninput="updateValues()">
+                            </div>
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <span>Ambient Temp</span>
+                                    <span class="val" id="val-temp">28 °C</span>
+                                </div>
+                                <input type="range" class="ml-range" id="range-temp" min="15" max="45" step="0.5" value="28" oninput="updateValues()">
+                            </div>
+                        </div>
+
+                        <button class="btn-predict" onclick="triggerInference()">
+                            <ion-icon name="flash-outline"></ion-icon>
+                            Execute Real-Time ML Inference
+                        </button>
+                    </div>
+
+                    <!-- RIGHT COLUMN: Live Predictions & Neural Feedback -->
+                    <div class="ml-card">
+                        <div class="ml-card-header">
+                            <h3><ion-icon name="analytics-outline" style="color: #10b981;"></ion-icon> Real-Time Model Outputs</h3>
+                            <span id="ml-badge-status" class="status-pill-lg normal">
+                                <span class="dot" style="background: currentColor;"></span>
+                                NORMAL OPERATION
+                            </span>
+                        </div>
+
+                        <!-- 4 Inference KPI Cards -->
+                        <div class="inference-display-grid">
+                            <div class="inference-box">
+                                <span class="tag">EXP 06: Neural Aeration</span>
+                                <div class="value" id="out-aeration" style="color: #38bdf8;">14%</div>
+                                <span class="subtext">Continuous MLP Throttling</span>
+                            </div>
+
+                            <div class="inference-box">
+                                <span class="tag">EXP 02: Water Saved</span>
+                                <div class="value" id="out-saved" style="color: #10b981;">122.5 <span style="font-size: 1rem;">L/hr</span></div>
+                                <span class="subtext">Linear Regression Estimate</span>
+                            </div>
+
+                            <div class="inference-box">
+                                <span class="tag">EXP 03: Demand Forecast</span>
+                                <div class="value" id="out-demand" style="color: #f59e0b;">750.0 <span style="font-size: 1rem;">L</span></div>
+                                <span class="subtext">Multi-Zone Load Prediction</span>
+                            </div>
+
+                            <div class="inference-box">
+                                <span class="tag">EXP 04: Anomaly Risk</span>
+                                <div class="value" id="out-risk" style="color: #a855f7;">23.4%</div>
+                                <span class="subtext">Logistic Leak Probability</span>
+                            </div>
+                        </div>
+
+                        <!-- Active Suggestions -->
+                        <div>
+                            <span style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 6px;">Autonomous Smart Suggestion (EXP 05 & 08):</span>
+                            <div class="suggestion-item" id="out-suggestion">
+                                System Optimized: Water consumption is balanced. Forecasted hourly demand: 750.0 L.
+                            </div>
+                        </div>
+
+                        <!-- Diagnostic Summary -->
+                        <div style="background: rgba(15, 23, 42, 0.4); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 12.5px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                <span style="color: var(--text-muted);">EXP 09 Random Forest Diagnosis:</span>
+                                <b id="out-diagnosis" style="color: #38bdf8;">NORMAL</b>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: var(--text-muted);">EXP 05 Conservation Policy:</span>
+                                <b id="out-tier" style="color: #10b981;">Tier 0 (Optimal)</b>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- SECTION 2: NLP Incident Ticket Triage (EXP 07) -->
+                <div class="ml-card" style="margin-top: 1.5rem;">
+                    <div class="ml-card-header">
+                        <h3><ion-icon name="chatbox-ellipses-outline" style="color: #a855f7;"></ion-icon> EXP 07: Natural Language Incident Ticket Triage (Support Vector Machine)</h3>
+                        <span style="font-size: 12px; color: #64748b;">TF-IDF + Linear SVM Classifier</span>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; align-items: center;">
+                        <div>
+                            <span style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 6px;">Test with user complaint text or type custom report:</span>
+                            <textarea class="ticket-input-box" id="ticket-text" placeholder="Describe a plumbing or sensor issue...">Water dripping steadily from bathroom faucet pipe joint under washbasin.</textarea>
+                            <div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
+                                <button class="preset-btn" onclick="setTicket('Water is slow and sometimes stops and then makes sound and rattling noise.')">Intermittent & Sound</button>
+                                <button class="preset-btn" onclick="setTicket('Dirty and slow smelling foul murky water from taps.')">Dirty & Smelling Water</button>
+                                <button class="preset-btn" onclick="setTicket('Continuous meter ticking at 3 AM with zero taps running.')">Night Leak Sample</button>
+                                <button class="preset-btn" onclick="setTicket('Severe pipe burst on main manifold, pressure dropped instantly!')">Burst Sample</button>
+                                <button class="btn-predict" style="padding: 6px 14px; font-size: 12px; margin-left: auto;" onclick="triageTicket()">Classify Ticket</button>
+                            </div>
+                        </div>
+
+                        <!-- Ticket Output Box -->
+                        <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.2rem; text-align: center;">
+                            <span style="font-size: 11px; color: #94a3b8; text-transform: uppercase;">Predicted Category</span>
+                            <div id="ticket-cat" style="font-size: 1.4rem; font-weight: 700; color: #38bdf8; margin: 4px 0;">LEAK</div>
+                            <span id="ticket-conf" style="font-size: 12px; color: #10b981;">Confidence: 89.4%</span>
+                            <p id="ticket-action" style="font-size: 11.5px; color: #94a3b8; margin-top: 8px;">Dispatch plumber to inspect and tighten pipe fittings.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 3: Curriculum Verification Grid -->
+                <div class="ml-card" style="margin-top: 1.5rem; margin-bottom: 2rem;">
+                    <div class="ml-card-header">
+                        <h3><ion-icon name="school-outline" style="color: #f59e0b;"></ion-icon> Verified Machine Learning Curriculum Experiments (01 to 10)</h3>
+                        <span style="font-size: 12px; color: #10b981;">10/10 Implemented</span>
+                    </div>
+                    <div class="exp-badge-list">
+                        <span class="exp-tag"><b>EXP 01:</b> Pandas Data Pipeline</span>
+                        <span class="exp-tag"><b>EXP 02:</b> Simple Linear Reg (R²=0.8537)</span>
+                        <span class="exp-tag"><b>EXP 03:</b> Multi Linear Reg (R²=1.000)</span>
+                        <span class="exp-tag"><b>EXP 04:</b> Logistic Reg (88.1% Acc)</span>
+                        <span class="exp-tag"><b>EXP 05:</b> Multiclass Softmax (99.7%)</span>
+                        <span class="exp-tag"><b>EXP 06:</b> Neural Net MLP (R²=0.9670)</span>
+                        <span class="exp-tag"><b>EXP 07:</b> SVM Text NLP (100% Acc)</span>
+                        <span class="exp-tag"><b>EXP 08:</b> Decision Tree (100% Acc)</span>
+                        <span class="exp-tag"><b>EXP 09:</b> Random Forest (98.6% Acc)</span>
+                        <span class="exp-tag"><b>EXP 10:</b> Hierarchical Clustering</span>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function updateValues() {
+            const k = parseFloat(document.getElementById('range-kitchen').value);
+            const b = parseFloat(document.getElementById('range-bathroom').value);
+            const g = parseFloat(document.getElementById('range-garden').value);
+            const t = parseFloat(document.getElementById('range-tank').value);
+            const h = parseInt(document.getElementById('range-hour').value);
+            const temp = parseFloat(document.getElementById('range-temp').value);
+
+            document.getElementById('val-kitchen').textContent = k.toFixed(1) + ' L/m';
+            document.getElementById('val-bathroom').textContent = b.toFixed(1) + ' L/m';
+            document.getElementById('val-garden').textContent = g.toFixed(1) + ' L/m';
+            document.getElementById('val-tank').textContent = t.toFixed(1) + ' %';
+            document.getElementById('val-hour').textContent = (h < 10 ? '0' + h : h) + ':00';
+            document.getElementById('val-temp').textContent = temp.toFixed(0) + ' °C';
+
+            // Auto-trigger inference with debounce
+            clearTimeout(window.inferTimeout);
+            window.inferTimeout = setTimeout(triggerInference, 150);
+        }
+
+        async function triggerInference() {
+            const k = parseFloat(document.getElementById('range-kitchen').value);
+            const b = parseFloat(document.getElementById('range-bathroom').value);
+            const g = parseFloat(document.getElementById('range-garden').value);
+            const tank = parseFloat(document.getElementById('range-tank').value);
+            const hour = parseInt(document.getElementById('range-hour').value);
+            const temp = parseFloat(document.getElementById('range-temp').value);
+            const totalOut = k + b + g;
+
+            const payload = {
+                total_output_flow: totalOut,
+                tank_level: tank,
+                main_input_flow: 5.0,
+                hour: hour,
+                temperature: temp,
+                rainfall: 0.0,
+                is_weekend: 0,
+                areas: {
+                    kitchen: { flow_rate: k },
+                    bathroom: { flow_rate: b },
+                    garden: { flow_rate: g }
+                }
+            };
+
+            try {
+                const res = await fetch('/api/ml/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                
+                // Update UI elements
+                document.getElementById('out-aeration').textContent = data.recommended_aeration_pct + '%';
+                document.getElementById('out-saved').innerHTML = data.estimated_water_saved_l.toFixed(1) + ' <span style="font-size: 1rem;">L/hr</span>';
+                document.getElementById('out-demand').innerHTML = data.forecasted_hourly_demand_l.toFixed(1) + ' <span style="font-size: 1rem;">L</span>';
+                document.getElementById('out-risk').textContent = (data.anomaly_probability * 100).toFixed(1) + '%';
+                document.getElementById('out-diagnosis').textContent = data.anomaly_diagnosis;
+                document.getElementById('out-tier').textContent = data.conservation_label;
+
+                // Status Badge
+                const badge = document.getElementById('ml-badge-status');
+                if (data.anomaly_diagnosis === 'PIPE_BURST' || data.conservation_tier === 3) {
+                    badge.className = 'status-pill-lg danger';
+                    badge.innerHTML = '<span class="dot" style="background: currentColor;"></span> PIPE BURST DETECTED';
+                } else if (data.anomaly_detected || data.conservation_tier >= 2) {
+                    badge.className = 'status-pill-lg warning';
+                    badge.innerHTML = '<span class="dot" style="background: currentColor;"></span> LEAK / ELEVATED LOAD';
+                } else {
+                    badge.className = 'status-pill-lg normal';
+                    badge.innerHTML = '<span class="dot" style="background: currentColor;"></span> NORMAL OPERATION';
+                }
+
+                if (data.smart_suggestions && data.smart_suggestions.length > 0) {
+                    document.getElementById('out-suggestion').textContent = data.smart_suggestions[0];
+                }
+            } catch (e) {
+                console.error("ML Inference error:", e);
+            }
+        }
+
+        function applyPreset(name) {
+            document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (name === 'normal') {
+                document.getElementById('range-kitchen').value = 3.5;
+                document.getElementById('range-bathroom').value = 7.0;
+                document.getElementById('range-garden').value = 2.0;
+                document.getElementById('range-tank').value = 80.0;
+                document.getElementById('range-hour').value = 8;
+            } else if (name === 'leak') {
+                document.getElementById('range-kitchen').value = 4.2;
+                document.getElementById('range-bathroom').value = 0.5;
+                document.getElementById('range-garden').value = 0.0;
+                document.getElementById('range-tank').value = 65.0;
+                document.getElementById('range-hour').value = 3;
+            } else if (name === 'burst') {
+                document.getElementById('range-kitchen').value = 2.0;
+                document.getElementById('range-bathroom').value = 28.0;
+                document.getElementById('range-garden').value = 1.0;
+                document.getElementById('range-tank').value = 40.0;
+                document.getElementById('range-hour').value = 14;
+            } else if (name === 'low_tank') {
+                document.getElementById('range-kitchen').value = 3.0;
+                document.getElementById('range-bathroom').value = 4.0;
+                document.getElementById('range-garden').value = 1.0;
+                document.getElementById('range-tank').value = 15.0;
+                document.getElementById('range-hour').value = 17;
+            }
+            updateValues();
+        }
+
+        function setTicket(text) {
+            document.getElementById('ticket-text').value = text;
+            triageTicket();
+        }
+
+        async function triageTicket() {
+            const text = document.getElementById('ticket-text').value;
+            try {
+                const res = await fetch('/api/ml/triage', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ description: text })
+                });
+                const data = await res.json();
+                const catColors = {
+                    'LEAK': '#38bdf8',
+                    'ANOMALY': '#fb7185',
+                    'EQUIPMENT_FAULT': '#fbbf24',
+                    'WATER_QUALITY': '#f97316',
+                    'OPTIMIZATION': '#34d399'
+                };
+                const catEl = document.getElementById('ticket-cat');
+                catEl.textContent = data.category.replace('_', ' ');
+                catEl.style.color = catColors[data.category] || '#38bdf8';
+
+                document.getElementById('ticket-conf').textContent = `Confidence: ${(data.confidence * 100).toFixed(1)}%`;
+
+                const actions = {
+                    'LEAK': '🔧 Dispatch plumber work order to replace washers and tighten pipe compression fittings.',
+                    'ANOMALY': '🚨 Emergency alert: High flow pressure drop. Isolate line via automated solenoid.',
+                    'EQUIPMENT_FAULT': '🛠️ Mechanical fault: Descale aerator nozzle, purge air bubbles, and inspect valve actuator.',
+                    'WATER_QUALITY': '🧪 Contamination alert: Isolate tank line, flush sediment filters, and conduct chlorine/turbidity testing.',
+                    'OPTIMIZATION': '💡 Apply dynamic aeration preset to match conservation goals.'
+                };
+                document.getElementById('ticket-action').textContent = actions[data.category] || 'General review.';
+            } catch(e) {
+                console.error("Triage error:", e);
+            }
+        }
+
+        // Initialize on load
+        window.onload = () => {
+            updateValues();
+            triageTicket();
+        };
+
+        // Mobile Sidebar
+        const menuToggle = document.getElementById('menu-toggle');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        if (menuToggle && sidebar) {
+            menuToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('active');
+                if (sidebarOverlay) sidebarOverlay.classList.toggle('active');
+            });
+        }
+    </script>
+</body>
+</html>

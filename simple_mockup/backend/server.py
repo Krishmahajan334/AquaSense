@@ -27,6 +27,20 @@ app = Flask(__name__, static_folder=frontend_dir, static_url_path='')
 HISTORY_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'history.csv')
 CONFIG_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'config.json')
 
+# Initialize AquaSense ML Mini Project Inference Engine (10 Experiments)
+ml_engine = None
+try:
+    import sys
+    ml_dir = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../ML_AquaSense'))
+    if ml_dir not in sys.path:
+        sys.path.append(ml_dir)
+    from inference_engine import AquaSenseInferenceEngine
+    ml_engine = AquaSenseInferenceEngine(os.path.join(ml_dir, 'saved_models'))
+    print("✅ AquaSense ML Mini Project Models Loaded in Logic Gateway.")
+except Exception as e:
+    print(f"⚠️ ML Engine initialization deferred/fallback: {e}")
+
+
 # Initialize Firestore Client
 db = None
 if FIRESTORE_AVAILABLE:
@@ -254,14 +268,47 @@ def add_alert(message):
 def generate_suggestions():
     global system_data
     suggestions = []
+    
+    # Check ML Engine
+    if ml_engine:
+        try:
+            now = datetime.now()
+            ml_input = {
+                'total_output_flow': system_data.get('total_output_flow', 0.0),
+                'tank_level': system_data.get('tank_level', 80.0),
+                'main_input_flow': system_data.get('main_input_flow', 0.0),
+                'hour': now.hour,
+                'temperature': 28.0,
+                'rainfall': 0.0,
+                'is_weekend': 1 if now.weekday() in [5, 6] else 0,
+                'areas': system_data.get('areas', {})
+            }
+            ml_res = ml_engine.predict_smart_suggestions(ml_input)
+            system_data['ml_insights'] = ml_res
+            
+            # Incorporate ML Smart Suggestions
+            if ml_res.get('smart_suggestions'):
+                suggestions.extend(ml_res['smart_suggestions'])
+            if ml_res.get('ml_alerts'):
+                for al in ml_res['ml_alerts']:
+                    add_alert(al)
+        except Exception as e:
+            print(f"ML suggestion inference error: {e}")
+            
+    # Heuristic fallback / enhancements
     if system_data['tank_level'] < 20:
         suggestions.append("Critical: Tank level below 20%. Progressive aeration active.")
     highest_usage_area = max(system_data['areas'].items(), key=lambda x: x[1]['water_usage'])
     if highest_usage_area[1]['water_usage'] > system_data['total_water_usage'] * 0.5 and system_data['total_water_usage'] > 10:
         suggestions.append(f"Optimize: {highest_usage_area[1]['name']} accounts for >50% usage. Consider higher aeration.")
+        
     if not suggestions:
         suggestions.append("System is optimized. Flow rates are within normal limits.")
-    system_data['suggestions'] = suggestions
+        
+    # Deduplicate while preserving order
+    seen = set()
+    system_data['suggestions'] = [s for s in suggestions if not (s in seen or seen.add(s))]
+
 
 @app.route('/')
 def serve_index():
@@ -634,8 +681,36 @@ def toggle_control():
             if 'valve' in data:
                 system_data["areas"][area_id]["valve_open"] = bool(data['valve'])
     return jsonify({"status": "success", "areas": system_data["areas"]})
-    
+
+@app.route('/api/ml/predict', methods=['POST'])
+def ml_predict_custom():
+    """Allows frontend interactive simulator to test any custom or preset telemetry on ML models."""
+    if not ml_engine:
+        return jsonify({"error": "ML engine not initialized"}), 503
+    payload = request.json or {}
+    try:
+        results = ml_engine.predict_smart_suggestions(payload)
+        return jsonify(results)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/api/ml/triage', methods=['POST'])
+def ml_ticket_triage():
+    """NLP Incident Ticket Classifier using Support Vector Classifier (EXP 07)."""
+    if not ml_engine:
+        return jsonify({"error": "ML engine not initialized"}), 503
+    payload = request.json or {}
+    text = payload.get('description', '')
+    if not text:
+        return jsonify({"error": "No description provided"}), 400
+    try:
+        triage_res = engine_res = ml_engine.triage_incident_ticket(text)
+        return jsonify(triage_res)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
 def cloud_simulator_loop():
+
     """Background thread that simulates hardware data when running in the cloud."""
     print("🚀 Cloud Hardware Simulator Started.")
     while True:
@@ -723,13 +798,13 @@ if __name__ == '__main__':
         t_bot.start()
         print("Starting Telegram polling thread...")
         
-        # Start cloud simulator thread automatically on Render
+        # Start real-time background telemetry simulator thread
+        t_sim = threading.Thread(target=cloud_simulator_loop, daemon=True)
+        t_sim.start()
+        print("🚀 Starting Background Telemetry Simulator (Real-time flow & charts active)...")
+        
+        # Start self-pinging keep-alive thread on Render
         if os.environ.get("RENDER"):
-            t_sim = threading.Thread(target=cloud_simulator_loop, daemon=True)
-            t_sim.start()
-            print("Starting Background Cloud Simulator...")
-            
-            # Start self-pinging keep-alive thread
             t_keepalive = threading.Thread(target=keep_alive_ping_loop, daemon=True)
             t_keepalive.start()
             print("Starting Internal Keep-Alive Monitor...")

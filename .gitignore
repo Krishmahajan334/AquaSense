@@ -3,3 +3,29 @@
 simple_mockup/backend/history.csv
 simple_mockup/backend/config.json
 simple_mockup/hardware_sim/sim
+
+# Exam / Viva / Prep guides & Patent docs (do not push)
+Viva_Keywords_Cheat_Sheet.*
+External_Exam_Prep_Guide.*
+aquasense_patent_comparison.*
+*Exam_Prep*
+*Cheat_Sheet*
+*Viva*
+
+# Runtime, logs, PIDs, and Python cache
+*.pid
+*.log
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Archives and large installers
+*.zip
+*.dmg
+ML MP /
+
+# Local tool & deploy state
+.netlify/
+showcase/.netlify/state.json
+graphify-out/
+.planning/
